@@ -359,7 +359,7 @@
         "tls": false,
         "name": "max.edw.rod@gmail.com",
         "dname": "Enviar a Maxi",
-        "x": 600,
+        "x": 640,
         "y": 60,
         "wires": []
     },
