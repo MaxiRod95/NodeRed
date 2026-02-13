@@ -1,0 +1,931 @@
+[
+    {
+        "id": "e0a7ba9259fe6208",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "cefafd9cf614dda2",
+        "type": "tab",
+        "label": "Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "44cb91809dbbd948",
+        "type": "tab",
+        "label": "DB2 - Motor Control",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "subflow-timestamp-1s",
+        "type": "subflow",
+        "name": "Subflow Timestamp 1s",
+        "info": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "84134d20b5c9791c"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 780,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "timestamp-fn",
+                        "port": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "subflow-max-csv",
+        "type": "subflow",
+        "name": "Subflow Max Columna CSV",
+        "info": "Lee un archivo CSV y calcula el valor máximo de una columna.\nSe configura por variables de entorno:\n- FILE_PATH: ruta completa del archivo CSV (ej: /home/pi/datos.csv)\n- COLUMN: nombre de la columna (ej: corriente).",
+        "in": [
+            {
+                "x": 80,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "fn-set-filename"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 760,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "fn-max-col",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "FILE_PATH",
+                "type": "str",
+                "value": "/home/pi/datos.csv"
+            },
+            {
+                "name": "COLUMN",
+                "type": "str",
+                "value": "corriente"
+            }
+        ]
+    },
+    {
+        "id": "f2acaeb5f7ba763c",
+        "type": "telegram bot",
+        "botname": "InfoMax1995_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": "300",
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": "6667",
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": "8443",
+        "publicbotport": "8443",
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "ccbe36b5924c6bd3",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "c77ba5d59af2d3da",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "19cad0bf1e66b65b",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "ccbe36b5924c6bd3",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "c77ba5d59af2d3da",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bf770d0ea3fe4885",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "19cad0bf1e66b65b",
+        "width": 3,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "e36668f6d5609450",
+        "type": "ui-theme",
+        "name": "Theme Motor",
+        "info": "#0288d1"
+    },
+    {
+        "id": "74a74b4605206922",
+        "type": "ui-page",
+        "name": "Motor",
+        "ui": "ccbe36b5924c6bd3",
+        "path": "/motor",
+        "icon": "mdi-engine",
+        "layout": "grid",
+        "theme": "e36668f6d5609450",
+        "order": 2
+    },
+    {
+        "id": "timestamp-fn",
+        "type": "function",
+        "z": "subflow-timestamp-1s",
+        "name": "Generar timestamp",
+        "func": "function pad(n) {\n    return (n < 10 ? \"0\" : \"\") + n;\n}\n\nlet d = new Date();\nlet year   = d.getFullYear();\nlet month  = pad(d.getMonth() + 1);\nlet day    = pad(d.getDate());\nlet hour   = pad(d.getHours());\nlet minute = pad(d.getMinutes());\nlet second = pad(d.getSeconds());\n\nmsg.timestamp = `${year}-${month}-${day} ${hour}:${minute}:${second}`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "84134d20b5c9791c",
+        "type": "trigger",
+        "z": "subflow-timestamp-1s",
+        "name": "",
+        "op1": "Inicio",
+        "op2": "0",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "-1",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "timestamp-fn"
+            ]
+        ]
+    },
+    {
+        "id": "fn-set-filename",
+        "type": "function",
+        "z": "subflow-max-csv",
+        "name": "Setear msg.filename",
+        "func": "// Lee la ruta del archivo desde la variable de entorno del subflow\nconst filePath = env.get(\"FILE_PATH\") || \"/home/pi/datos.csv\";\n\nmsg.filename = filePath; // el nodo file in usa msg.filename\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 80,
+        "wires": [
+            [
+                "file-in-csv"
+            ]
+        ]
+    },
+    {
+        "id": "file-in-csv",
+        "type": "file in",
+        "z": "subflow-max-csv",
+        "name": "Leer archivo CSV",
+        "filename": "FILE_PATH",
+        "filenameType": "env",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": true,
+        "encoding": "none",
+        "allProps": false,
+        "x": 510,
+        "y": 80,
+        "wires": [
+            [
+                "csv-parse"
+            ]
+        ]
+    },
+    {
+        "id": "csv-parse",
+        "type": "csv",
+        "z": "subflow-max-csv",
+        "name": "Parsear CSV a array",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 280,
+        "y": 160,
+        "wires": [
+            [
+                "fn-max-col"
+            ]
+        ]
+    },
+    {
+        "id": "fn-max-col",
+        "type": "function",
+        "z": "subflow-max-csv",
+        "name": "Calcular máximo columna",
+        "func": "// Obtiene el nombre de la columna desde la variable de entorno\nconst column = env.get(\"COLUMN\") || \"corriente\";\n\nlet data = msg.payload;\n\n// Asegurar que sea un array (csv podría devolver un solo objeto)\nif (!Array.isArray(data)) {\n    data = [data];\n}\n\nlet max = null;\n\nfor (let i = 0; i < data.length; i++) {\n    const row = data[i];\n    if (!row || typeof row !== 'object') continue;\n\n    let v = row[column];\n    if (v === undefined || v === null) continue;\n\n    v = parseFloat(v);\n    if (isNaN(v)) continue;\n\n    if (max === null || v > max) {\n        max = v;\n    }\n}\n\nmsg.max = max;\nmsg.column = column;\nmsg.payload = max; // resultado principal en payload\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "70129dab375fa6dc",
+        "type": "e-mail",
+        "z": "e0a7ba9259fe6208",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": false,
+        "name": "max.edw.rod@gmail.com",
+        "dname": "Enviar a Maxi",
+        "x": 560,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ea652d5c804ea22a",
+        "type": "function",
+        "z": "e0a7ba9259fe6208",
+        "name": "function 1",
+        "func": "msg.topic = \" Prueba de Mail\";\nmsg.payload = \"Hola Mundo!\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 80,
+        "wires": [
+            [
+                "70129dab375fa6dc"
+            ]
+        ]
+    },
+    {
+        "id": "e23b10ad7ecd3cea",
+        "type": "inject",
+        "z": "e0a7ba9259fe6208",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "ea652d5c804ea22a"
+            ]
+        ]
+    },
+    {
+        "id": "4a8940b2db4af744",
+        "type": "telegram receiver",
+        "z": "e0a7ba9259fe6208",
+        "name": "",
+        "bot": "f2acaeb5f7ba763c",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "inputs": 0,
+        "x": 170,
+        "y": 240,
+        "wires": [
+            [
+                "36e4c231d1b32b2a",
+                "59054976c14e84f8"
+            ],
+            [
+                "d72abff18faf83c6"
+            ]
+        ]
+    },
+    {
+        "id": "36e4c231d1b32b2a",
+        "type": "debug",
+        "z": "e0a7ba9259fe6208",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "d72abff18faf83c6",
+        "type": "debug",
+        "z": "e0a7ba9259fe6208",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "59054976c14e84f8",
+        "type": "debug",
+        "z": "e0a7ba9259fe6208",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "e58d943fdd8fc48f",
+        "type": "inject",
+        "z": "e0a7ba9259fe6208",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 440,
+        "wires": [
+            [
+                "199c64622093f0bd"
+            ]
+        ]
+    },
+    {
+        "id": "199c64622093f0bd",
+        "type": "function",
+        "z": "e0a7ba9259fe6208",
+        "name": "function 2",
+        "func": "msg.payload ={\n    chatId:\"392944912\",\n    type:\"message\",\n    content:\"Cornudo detectado\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 440,
+        "wires": [
+            [
+                "e2a32256cbb78482"
+            ]
+        ]
+    },
+    {
+        "id": "e2a32256cbb78482",
+        "type": "telegram sender",
+        "z": "e0a7ba9259fe6208",
+        "name": "",
+        "bot": "f2acaeb5f7ba763c",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 490,
+        "y": 440,
+        "wires": [
+            [
+                "ac8b78849380ccbf"
+            ]
+        ]
+    },
+    {
+        "id": "ac8b78849380ccbf",
+        "type": "debug",
+        "z": "e0a7ba9259fe6208",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "165d9a1fd896adc3",
+        "type": "ui-button",
+        "z": "cefafd9cf614dda2",
+        "group": "bf770d0ea3fe4885",
+        "name": "ON",
+        "label": "Enceder Led",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 230,
+        "y": 80,
+        "wires": [
+            [
+                "c3fb33e6e39d2574"
+            ]
+        ]
+    },
+    {
+        "id": "99b7098f47d45166",
+        "type": "ui-button",
+        "z": "cefafd9cf614dda2",
+        "group": "bf770d0ea3fe4885",
+        "name": "OFF",
+        "label": "Apagar Led",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "false",
+        "payloadType": "bool",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 230,
+        "y": 140,
+        "wires": [
+            [
+                "c3fb33e6e39d2574"
+            ]
+        ]
+    },
+    {
+        "id": "c3fb33e6e39d2574",
+        "type": "ui-led",
+        "z": "cefafd9cf614dda2",
+        "name": "LED",
+        "group": "bf770d0ea3fe4885",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "center",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#ff0000"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#00ff00"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": true,
+        "x": 450,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "93123e73287f9c90",
+        "type": "ui-template",
+        "z": "44cb91809dbbd948",
+        "group": "bf770d0ea3fe4885",
+        "page": "",
+        "ui": "",
+        "name": "Imagen/Encabezado",
+        "order": 2,
+        "width": "12",
+        "height": "2",
+        "format": "<div style=\"display:flex;align-items:center;gap:14px;\">\n  <div style=\"font-size:56px;line-height:56px;\">⚙️</div>\n  <div>\n    <div style=\"font-size:20px;font-weight:700;\">Motor Principal</div>\n    <div style=\"opacity:.75;\">Dashboard 2 (FlowFuse) - Control y estado</div>\n  </div>\n</div>",
+        "storeOutMessages": false,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 210,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d7e5695f17186011",
+        "type": "ui-button",
+        "z": "44cb91809dbbd948",
+        "group": "bf770d0ea3fe4885",
+        "name": "Arrancar",
+        "label": "ARRANCAR",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "className": "",
+        "icon": "mdi-play",
+        "iconPosition": "left",
+        "payload": "START",
+        "payloadType": "str",
+        "topic": "cmd",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "d1b7cb0c22d395c4"
+            ]
+        ]
+    },
+    {
+        "id": "25aa576fdb9ca0cf",
+        "type": "ui-button",
+        "z": "44cb91809dbbd948",
+        "group": "bf770d0ea3fe4885",
+        "name": "Parar",
+        "label": "PARAR",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "className": "",
+        "icon": "mdi-stop",
+        "iconPosition": "left",
+        "payload": "STOP",
+        "payloadType": "str",
+        "topic": "cmd",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 180,
+        "y": 260,
+        "wires": [
+            [
+                "d1b7cb0c22d395c4"
+            ]
+        ]
+    },
+    {
+        "id": "368f9a46a80668d5",
+        "type": "ui-button",
+        "z": "44cb91809dbbd948",
+        "group": "ui_group_motor",
+        "name": "Reset",
+        "label": "RESET",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "icon": "mdi-refresh",
+        "payload": "RESET",
+        "payloadType": "str",
+        "topic": "cmd",
+        "x": 180,
+        "y": 300,
+        "wires": [
+            [
+                "d1b7cb0c22d395c4"
+            ]
+        ]
+    },
+    {
+        "id": "83a2a828c108cf4e",
+        "type": "ui-led",
+        "z": "44cb91809dbbd948",
+        "name": "LED RUN",
+        "group": "bf770d0ea3fe4885",
+        "order": 6,
+        "width": "2",
+        "height": "2",
+        "label": "RUN",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "states": [
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#2aba17"
+            },
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#a3a3a3"
+            }
+        ],
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": false,
+        "x": 680,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "6352eeea890f6e62",
+        "type": "ui-led",
+        "z": "44cb91809dbbd948",
+        "name": "LED STOP",
+        "group": "bf770d0ea3fe4885",
+        "order": 7,
+        "width": "2",
+        "height": "2",
+        "label": "STOP",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "states": [
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#e30d0d"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#b8b8b8"
+            }
+        ],
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": true,
+        "x": 690,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "d9e44eceb8329f8c",
+        "type": "ui-led",
+        "z": "44cb91809dbbd948",
+        "name": "LED FALLA",
+        "group": "bf770d0ea3fe4885",
+        "order": 8,
+        "width": "0",
+        "height": "0",
+        "label": "FALLA",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "states": [
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#c3df34"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#9fa1a3"
+            }
+        ],
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": true,
+        "x": 690,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "d1b7cb0c22d395c4",
+        "type": "function",
+        "z": "44cb91809dbbd948",
+        "name": "Lógica Motor (simulada)",
+        "func": "// Simulación de control/estado.\n// Reemplazá las salidas por escritura a PLC/relé (S7, Modbus, etc.).\n\nlet run = flow.get('run') || false;\nlet fault = flow.get('fault') || false;\n\nswitch (msg.payload) {\n  case 'START':\n    if (!fault) run = true;\n    break;\n  case 'STOP':\n    run = false;\n    break;\n  case 'RESET':\n    fault = false;\n    break;\n}\n\n// STOP = no RUN\nconst stop = !run;\n\nflow.set('run', run);\nflow.set('fault', fault);\n\n// 3 salidas: RUN, STOP, FALLA\nreturn [\n  { payload: run },\n  { payload: stop },\n  { payload: fault }\n];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 260,
+        "wires": [
+            [
+                "83a2a828c108cf4e",
+                "bd0b12c2ef410523"
+            ],
+            [
+                "6352eeea890f6e62",
+                "bd0b12c2ef410523"
+            ],
+            [
+                "d9e44eceb8329f8c",
+                "bd0b12c2ef410523"
+            ]
+        ]
+    },
+    {
+        "id": "bd0b12c2ef410523",
+        "type": "debug",
+        "z": "44cb91809dbbd948",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 140,
+        "wires": []
+    }
+]
